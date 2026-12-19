@@ -1,62 +1,50 @@
-# АСУ будівництва (MVP)
+# Archon
 
-Робота у репозиторії має відбуватися за **Git Flow**.
-Для цього є такі види гілок:
+A university team project for a construction management system covering users, projects, tasks, documents, and site incidents. Portions of the codebase were implemented with LLM assistance.
 
-- `main` → стабільний код, готовий до використання; суди напряму не комітимо
-- `develop` → (дефолтна) гілка для інтеграції функціоналу, тут формується наступна версія
-- `feature/*` → створюємо окремі гілки для кожної із своїх фіч
-- `bugfix/*` → окремі фікси для main, якщо будуть
-- `release/*` → будемо відокремлювати із main, коли MVP готовий
+## Team
 
-Щоб розпочати роботу, клонуйте репозиторій і зайдіть до нього:
+- **Taras Marchenko** — Project Manager (schedule and task oversight)
+- **Mykhailo Stetsiuk** _(yaBobJonez)_ — Team Lead, Backend (FastAPI, PostgreSQL), DevOps (Docker)
+- **Nazar Vilkhivskyi** _(nazar-Vi)_ — Frontend (React, Vite, Tailwind CSS)
+- **Matviy Makharynskyi** _(Cbr5hark)_ — QA (Playwright)
 
-```bash
-git clone https://github.com/yaBobJonez/Building-App.git
-cd Building-App
-```
+## Tech Stack
 
-Ніколи напряму не пушимо до main чи develop, щоб уникати конфліктів! Вся робота ведеться в окремих гілках-фічах. Також не забуваємо стягувати зміни з develop перед початком роботи.
+- **Backend:** Python, FastAPI, Pydantic, SQLAlchemy (asyncpg)
+- **Frontend:** React, Vite, Tailwind CSS, Axios, Lucide Icons (served via Nginx)
+- **Database:** PostgreSQL with initialization scripts, pgAdmin
+- **Testing:** Pytest (backend unit/integration tests in `backend/tests/` and end-to-end tests in `tests/`)
+- **Infrastructure:** Docker, Docker Compose
 
-## Працюємо над своїм функціоналом
+## Running Locally with Docker
 
-Щоб розпочати роботу над новою фічею (частиною реалізації) — перейдіть на develop, стягніть собі зміни, якщо якісь були, створіть нову гілку для фічі (наприклад, feature/dashboard-ui):
+Requires Docker and Docker Compose.
 
-```bash
-git checkout develop
-git pull origin develop
-git checkout -b feature/НАЗВА-ФІЧІ-ТУТ
-```
+1. Clone the repository: `git clone https://github.com/yaBobJonez/Building-App.git`
+2. Navigate into the project directory: `cd Building-App`
+3. Start all services: `docker compose up --build`
 
-Коли ви думаєте, що реалізували достатню частину роботу — додайте зміни в індекс і створіть коміт (бажано ділити логічні частини реалізації на кілька комітів):
+Once running:
 
-```bash
-git add .
-git commit -m "Опис що ви зробили у цьому коміті"
-```
+- **Frontend:** http://localhost
+- **Backend API:** http://localhost:8000 (docs at http://localhost:8000/docs)
+- **PostgreSQL:** localhost:5432 (`archondb`)
+- **pgAdmin:** http://localhost:5050
 
-Якщо робота над фічею завершена (або просто хочете, щоб зміни вже були доступні всім) — пуште на репозиторій:
+## Repository Structure
 
-```bash
-git push -u origin feature/НАЗВА-ФІЧІ-ТУТ
-```
+- `backend/` — FastAPI application, API routers, SQLAlchemy models, Pydantic schemas, and backend tests
+- `frontend/` — React/Vite web client
+- `database/` — PostgreSQL init scripts (enums, schema, sample data)
+- `tests/` — End-to-end integration test suite
+- `docker-compose.yml` — Multi-container orchestration for frontend, backend, database, and pgAdmin
 
-Після цього відкрийте на GitHub новий пул-реквест (PR) із (compare) вашої гілки feature/* до (base) develop. Якщо реквест прийнятий та зміни обʼєднані в develop, гілку загалом можна видаляти (або залишити на ваш розсуд).
+## Development Workflow
 
-## Оновлюємо фічі змінами з develop
+The repository follows _Git Flow_:
 
-Якщо виникне ситуація, що ваша гілка фічі відстала від develop, а ви ще не робили пул-реквест (наприклад, за паралельної роботи), рекомендую перейти в develop, стягнути зміни з репозиторію, повернутися на свою гілку фічі і спробувати обʼєднати зміни.
-
-```bash
-git checkout develop
-git pull origin develop
-
-git checkout feature/НАЗВА-ФІЧІ-ТУТ
-git merge develop
-```
-
-## Базові корисні речі
-
-- Переглянути список наявних гілок: `git branch -a`
-- Статус поточної гілки (де ви і що змінено): `git status`
-- Перейти на іншу гілку: `git checkout НАЗВА-ГІЛКИ`
+- `main` — stable code; no direct commits
+- `develop` — default integration branch
+- `feature/*` — feature branches; merged into `develop` via PRs
+- `bugfix/*` / `release/*` — fixes and release preparation branches
